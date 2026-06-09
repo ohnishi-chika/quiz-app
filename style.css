@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 32px 24px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: #2b6cb0;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+#start-screen p,
+#result-screen p {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #2b6cb0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #2c5282;
+}
+
+.btn-secondary {
+  background-color: #edf2f7;
+  color: #2b6cb0;
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+
+.question-number {
+  font-size: 14px;
+  color: #718096;
+  margin-bottom: 4px;
+}
+
+#question-text {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.choice-btn {
+  text-align: left;
+  background-color: #edf2f7;
+  color: #333;
+  font-weight: normal;
+  margin-top: 10px;
+}
+
+.choice-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.choice-btn.correct {
+  background-color: #c6f6d5;
+  color: #22543d;
+  font-weight: bold;
+}
+
+.choice-btn.incorrect {
+  background-color: #fed7d7;
+  color: #822727;
+  font-weight: bold;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.feedback {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.feedback.correct {
+  color: #2f855a;
+}
+
+.feedback.incorrect {
+  color: #c53030;
+}
+
+.feedback.hidden {
+  display: none;
+}
+
+#score-text {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#comment-text {
+  text-align: center;
+  font-size: 16px;
+  color: #4a5568;
+}

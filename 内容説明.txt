@@ -1,0 +1,47 @@
+JavaScript
+
+変数定義のletとconstの違い
+　　　　値の再代入　　初期値の省略　
+・let　：できる　　　　できる（undefined）
+・const：できない　　　できない
+※ 処理中に"+や=="で書き換えてれば"let"
+
+
+〇クイズアプリの変数と関数まとめ
+・定数・設定値
+　　名前　　　　　　	役割
+QUESTIONS_PER_QUIZ	1回のクイズで出題する問題数（5）を保持する設定値
+questionPool　　　	出題候補となる全問題データの配列。各問題は「問題文・選択肢・正解の位置（answerIndex）」を持つ
+
+・DOM要素の参照（画面の部品をJSから操作するための変数）
+　　名前　　　　　　	役割
+startScreen /　　　　スタート画面・
+ quizScreen / 　　　 クイズ画面・
+ resultScreen　　　	結果画面の要素。表示/非表示の切り替えに使う
+startBtn	　　　　　　「スタート」ボタン
+nextBtn	　　　　　　「次の問題へ／結果を見る」ボタン
+retryBtn　　　　　	「もう一度挑戦する」ボタン
+newSetBtn	　　　　 「別の問題に挑戦する」ボタン
+questionNumberEl	　 「第◯問 / 全◯問」を表示する要素
+questionTextEl	　　　 問題文を表示する要素
+choicesEl	　　　　　選択肢ボタンを並べる親要素
+feedbackEl	　　　　 「正解！」「不正解…」のフィードバックを表示する要素
+scoreTextEl　　　　 	結果画面のスコア（〇問中〇問正解）を表示する要素
+commentTextEl　　　	結果画面の総評コメントを表示する要素
+
+・状態を保持する変数
+　　名前	　　　　　 役割
+currentQuestions	　今回のクイズで実際に出題する5問（プールから抽出したもの）
+currentIndex	　　 現在何問目を表示しているかを示すインデックス（0始まり）
+score	　　　　　　　これまでの正解数
+
+・関数
+　　名前	　　　　　　　　　　　　　役割
+beginQuiz({ pickNewQuestions })	　クイズを開始（または再開）する。pickNewQuestionsがtrueなら新たに5問を抽選し、falseなら直前と同じ5問を使い回す。スコアと進行状況をリセットしてクイズ画面を表示する
+pickRandomQuestions(pool, count)	　問題プールをシャッフルし、先頭から指定件数を取り出してランダムな出題セットを作る
+renderQuestion()	　　　　　　　　 現在の問題（currentIndex番目）を画面に描画する。問題文・選択肢ボタンを表示し、前の問題のフィードバックなどをリセットする
+selectAnswer(selectedIndex, selectedBtn)	選択肢がクリックされたときの処理。正誤判定を行い、正解を緑・選んだ誤答を赤でハイライトし、「正解！」「不正解…」のメッセージを表示する。最終問題なら「結果を見る」、それ以外は「次の問題へ」とボタン表示を切り替える
+goToNextQuestion()	              次の問題へ進む。最終問題まで終わっていれば結果画面の表示処理を呼び出す
+showResult()	　　　　　　　　　　結果画面を表示し、スコアと総評コメントをセットする
+getComment(score, total)	　　　　正解数に応じて「全問正解／6割以上／1問以上正解／0問正解」の4段階で総評コメントを選んで返す
+showScreen(screenToShow)	　　　　指定した画面だけを表示し、それ以外を非表示にする（スタート／クイズ／結果画面の切り替え）
